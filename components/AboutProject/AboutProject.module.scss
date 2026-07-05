@@ -1,0 +1,60 @@
+@import '@/app/mixins.scss';
+
+.section {
+  padding: 50px;
+  display: flex;
+  justify-content: center;
+
+  @include respond-to(tablet) {
+    padding: 25px;
+  }
+
+  @include respond-to(mobile) {
+    padding: 25px 25px 25px 0px;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+}
+
+.content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  @media (max-width: 520px) {
+    flex-direction: column;
+  }
+}
+
+.rightColumn {
+  width: 40%;
+  padding: 100px 100px 0px 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  @include respond-to(desktop-lg) {
+    width: 35%;
+  }
+
+  @include respond-to(tablet) {
+    padding: 50px 50px 0px 0px;
+  }
+
+  @include respond-to(mobile) {
+    width: 45%;
+    padding: 25px 0px 0px 0px;
+  }
+
+  @media (max-width: 520px) {
+    width: 100%;
+    padding: 50px 0px 0px 25px;
+  }
+}
+
+.highlight {
+  color: var(--color-accent);
+}

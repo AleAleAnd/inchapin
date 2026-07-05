@@ -1,0 +1,29 @@
+@import '../../app/mixins.scss';
+
+.hero {
+  padding: 0px 50px 50px 50px;
+  height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  @include respond-to(tablet) {
+    padding: 0px 25px 25px 25px;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  min-height: 0;
+  gap: 50px;
+
+  @include respond-to(mobile) {
+    gap: 25px;
+  }
+}

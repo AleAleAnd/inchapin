@@ -1,0 +1,49 @@
+@import '@/app/mixins.scss';
+
+.wrapper {
+  position: relative;
+  margin-bottom: 25px;
+  padding-top: 10px;
+  width: 100%;
+
+  span {
+    color: red;
+    font-size: 12px;
+  }
+}
+
+.label {
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  pointer-events: none;
+  opacity: 1;
+  position: absolute;
+  top: 22px;
+  left: -2px;
+  padding: 0px 4px;
+  transition: 0.3s all;
+  font-size: 16px;
+}
+
+.input {
+  border: none;
+  border-bottom: 2px solid #cccccc;
+  width: 100%;
+  padding: 12px 0px;
+  font-size: 16px;
+
+  &:focus {
+    outline: none;
+    border-color: #000;
+  }
+}
+
+.label.active {
+  top: -4px;
+  font-size: 12px;
+  opacity: 0.5;
+}
+
+.error {
+  border-color: red;
+}

@@ -1,0 +1,38 @@
+@import '@/app/mixins.scss';
+
+.wrapper {
+  &:hover :global(.apart-select__control) .textAnimate,
+  &.active :global(.apart-select__control) .textAnimate {
+    transform: translateY(-100%);
+  }
+
+  @include respond-to(mobile) {
+    position: absolute;
+    right: 25px;
+    max-width: calc(50% - 100px);
+  }
+
+  @media (max-width: 520px) {
+    display: none;
+  }
+}
+
+.textAnimate {
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 14px;
+
+  &::before {
+    content: 'выбрать квартиру';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    color: #ffffff;
+    font-size: 14px;
+  }
+}

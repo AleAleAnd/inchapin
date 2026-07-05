@@ -1,0 +1,42 @@
+@import '@/app/mixins.scss';
+
+.header {
+  background-color: var(--color-bg);
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  padding: 0 50px;
+  display: flex;
+  position: fixed;
+  z-index: 100;
+  width: 100%;
+  top: 0;
+  left: 50%;
+  max-width: 1922px;
+  transform: translate(-50%);
+
+  @media (min-width: 2020px) {
+    padding: 0px;
+  }
+
+  @include respond-to(tablet) {
+    padding: 0 25px;
+  }
+}
+
+.leftGroup {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+
+  @include respond-to(tablet) {
+    gap: 20px;
+  }
+}
+
+.rightGroup {
+  width: 100%;
+}

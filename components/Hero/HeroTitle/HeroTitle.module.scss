@@ -1,0 +1,91 @@
+@import '@/app/mixins.scss';
+
+.content {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  flex-shrink: 0;
+
+  @include respond-to(mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.subtitle {
+  color: var(--color-text-accent);
+}
+
+.titleMask {
+  position: relative;
+  height: 114px;
+  overflow: hidden;
+
+  @include respond-to(desktop-lg) {
+    height: 140px;
+  }
+
+  @include respond-to(laptop) {
+    height: 70px;
+  }
+
+  @include respond-to(tablet) {
+    height: 68px;
+  }
+
+  @include respond-to(mobile) {
+    container-type: inline-size;
+    width: 100%;
+    height: 20cqw;
+    margin-top: 25px;
+  }
+}
+
+.title {
+  margin: 0;
+  font-weight: 400;
+  font-size: 160px;
+  padding: 0;
+  line-height: 0.75;
+  color: var(--color-text-main);
+  position: relative;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @include respond-to(desktop-lg) {
+    font-size: 190px;
+  }
+  @include respond-to(laptop) {
+    font-size: 96px;
+  }
+
+  @include respond-to(tablet) {
+    font-size: 90px;
+  }
+
+  @include respond-to(mobile) {
+    font-size: 22.5cqw;
+    line-height: 1;
+    left: -1cqw;
+  }
+
+  &::before {
+    content: var(--title-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    color: var(--color-text-accent);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+}
+
+.titleMask.scrolled {
+  .title {
+    transform: translateY(-100%);
+  }
+}

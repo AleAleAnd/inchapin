@@ -1,0 +1,160 @@
+@import '@/app/mixins.scss';
+
+.contacts {
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  display: flex;
+  gap: 40px;
+
+  @include respond-to(tablet) {
+    gap: 20px;
+  }
+}
+
+.phoneMask {
+  overflow: hidden;
+  height: 20px;
+
+  @include respond-to(mobile) {
+    overflow: visible;
+  }
+}
+
+.phone {
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-weight: 600;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  top: 0px;
+  transition: 0.5s all;
+
+  @include respond-to(desktop-lg) {
+    font-size: 17px;
+  }
+
+  @include respond-to(tablet) {
+    font-size: 12px;
+  }
+
+  @include respond-to(mobile) {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    left: 125px;
+    width: 50px;
+    height: 50px;
+  }
+
+  @media (max-width: 520px) {
+    left: auto;
+    right: 25px;
+    width: 40px;
+    height: 40px;
+  }
+
+  &:hover {
+    top: -20px;
+  }
+
+  &::after {
+    content: var(--phone-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    color: var(--color-text-accent);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    transition: 0.5s all;
+
+    @include respond-to(mobile) {
+      content: none;
+    }
+  }
+}
+
+.phoneNumber {
+  @include respond-to(mobile) {
+    display: none;
+  }
+}
+
+.phoneIcon {
+  display: none;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--color-light);
+  overflow: visible;
+  padding: 15px;
+  border-radius: 100%;
+
+  @include respond-to(mobile) {
+    display: flex;
+  }
+
+  @media (max-width: 520px) {
+    width: 40px;
+    height: 40px;
+    padding: 12px;
+    border: 2px solid var(--color-accent);
+  }
+}
+
+.callbackMask {
+  overflow: hidden;
+  height: 20px;
+
+  @include respond-to(mobile) {
+    display: none;
+  }
+}
+
+.callbackBtn {
+  font-size: 14px;
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-weight: 500;
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  top: 0px;
+  transition: 0.5s all;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+  text-transform: uppercase;
+  letter-spacing: 7%;
+
+  @include respond-to(desktop-lg) {
+    font-size: 17px;
+  }
+
+  @include respond-to(tablet) {
+    font-size: 12px;
+  }
+
+  &:hover {
+    top: -20px;
+  }
+
+  &::after {
+    content: 'заказать звонок';
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    color: var(--color-text-accent);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    transition: 0.5s all;
+  }
+}
